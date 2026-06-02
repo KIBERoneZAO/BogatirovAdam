@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём защиты детей!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+        }
+
+        .card {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, #4A90E2 0%, #5BA3F5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Солнце */
+        .sun {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 120px;
+            height: 120px;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+            z-index: 10;
+        }
+
+        .sun:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .sun-center {
+            width: 100%;
+            height: 100%;
+            background: #FFD93D;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 40px #FFD93D;
+        }
+
+        .sun-ray {
+            position: absolute;
+            width: 12px;
+            height: 45px;
+            background: #FFD93D;
+            left: 50%;
+            top: 50%;
+            transform-origin: center 60px;
+            border-radius: 6px;
+        }
+
+        /* Облако */
+        .cloud {
+            position: absolute;
+            top: 100px;
+            left: 80px;
+            cursor: pointer;
+            animation: float 4s ease-in-out infinite;
+            transition: transform 0.3s;
+        }
+
+        .cloud:hover {
+            transform: scale(1.1);
+        }
+
+        .cloud-part {
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .cloud-part:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            left: 0;
+        }
+
+        .cloud-part:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            left: 50px;
+            top: -20px;
+        }
+
+        .cloud-part:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            left: 120px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(30px) translateY(-15px); }
+        }
+
+        /* Машина */
+        .car-container {
+            position: absolute;
+            bottom: 120px;
+            left: -400px;
+            cursor: pointer;
+            transition: left 3s ease-in-out;
+            z-index: 5;
+        }
+
+        .car-container.drive {
+            left: calc(100% + 400px);
+        }
+
+        .car {
+            position: relative;
+            width: 400px;
+            height: 180px;
+        }
+
+        .car-body {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            width: 400px;
+            height: 100px;
+            background: #E63946;
+            border-radius: 20px 20px 10px 10px;
+            border: 8px solid #1D1D1D;
+        }
+
+        .car-top {
+            position: absolute;
+            bottom: 120px;
+            left: 60px;
+            width: 280px;
+            height: 90px;
+            background: #E63946;
+            border-radius: 40px 40px 0 0;
+            border: 8px solid #1D1D1D;
+            border-bottom: none;
+        }
+
+        .window {
+            position: absolute;
+            bottom: 130px;
+            width: 100px;
+            height: 60px;
+            background: #4A90E2;
+            border: 6px solid #1D1D1D;
+            border-radius: 25px 25px 0 0;
+        }
+
+        .window:first-child {
+            left: 80px;
+        }
+
+        .window:last-child {
+            left: 200px;
+        }
+
+        .wheel {
+            position: absolute;
+            bottom: 0;
+            width: 90px;
+            height: 90px;
+            background: #1D1D1D;
+            border-radius: 50%;
+            border: 6px solid #1D1D1D;
+        }
+
+        .wheel-left {
+            left: 70px;
+            animation: rotate 2s linear infinite paused;
+        }
+
+        .wheel-right {
+            right: 70px;
+            animation: rotate 2s linear infinite paused;
+        }
+
+        .wheel-center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .car-container.drive .wheel {
+            animation-play-state: running;
+        }
+
+        .headlight {
+            position: absolute;
+            right: 20px;
+            bottom: 60px;
+            width: 40px;
+            height: 25px;
+            background: #FFD93D;
+            border: 4px solid #1D1D1D;
+            border-radius: 5px;
+        }
+
+        .door-handle {
+            position: absolute;
+            bottom: 80px;
+            left: 180px;
+            width: 25px;
+            height: 15px;
+            background: #1D1D1D;
+            border-radius: 3px;
+        }
+
+        .stripe {
+            position: absolute;
+            bottom: 35px;
+            left: 20px;
+            width: 360px;
+            height: 12px;
+            background: #06D6A0;
+            border-radius: 6px;
+        }
+
+        /* Дорога */
+        .road {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: #1D1D1D;
+            z-index: 1;
+        }
+
+        .road-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #FFD93D 0px,
+                #FFD93D 40px,
+                transparent 40px,
+                transparent 80px
+            );
+            animation: roadMove 1s linear infinite paused;
+        }
+
+        .car-container.drive ~ .road .road-line {
+            animation-play-state: running;
+        }
+
+        @keyframes roadMove {
+            from { transform: translateX(0); }
+            to { transform: translateX(-80px); }
+        }
+
+        /* Текст поздравления */
+        .greeting {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .greeting.show {
+            opacity: 1;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .greeting h1 {
+            font-size: 64px;
+            color: #FFD93D;
+            text-shadow: 4px 4px 0 #1D1D1B, 
+                         -2px -2px 0 #1D1D1B, 
+                         2px -2px 0 #1D1D1B, 
+                         -2px 2px 0 #1D1D1B;
+            margin-bottom: 20px;
+            white-space: nowrap;
+        }
+
+        .greeting p {
+            font-size: 32px;
+            color: white;
+            text-shadow: 3px 3px 0 #1D1D1B;
+            background: rgba(230, 57, 70, 0.9);
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 5px solid #1D1D1B;
+        }
+
+        /* Инструкция */
+        .instruction {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 18px;
+            color: #1D1D1B;
+            border: 4px solid #1D1D1B;
+            z-index: 15;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Птички */
+        .bird {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            cursor: pointer;
+            animation: fly 15s linear infinite;
+        }
+
+        .bird svg {
+            width: 100%;
+            height: 100%;
+            fill: #1D1D1B;
+        }
+
+        @keyframes fly {
+            from { left: -50px; }
+            to { left: 100%; }
+        }
+
+        /* Конфетти */
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            top: -20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Солнце -->
+        <div class="sun" onclick="celebrate()">
+            <div class="sun-center"></div>
+        </div>
+
+        <!-- Облако -->
+        <div class="cloud" onclick="celebrate()">
+            <div class="cloud-part"></div>
+            <div class="cloud-part"></div>
+            <div class="cloud-part"></div>
+        </div>
+
+        <!-- Птички -->
+        <div class="bird" style="top: 150px; animation-delay: 0s;">
+            <svg viewBox="0 0 40 20"><path d="M0 10 Q10 0 20 10 Q30 20 40 10"/></svg>
+        </div>
+        <div class="bird" style="top: 200px; animation-delay: 5s;">
+            <svg viewBox="0 0 40 20"><path d="M0 10 Q10 0 20 10 Q30 20 40 10"/></svg>
+        </div>
+
+        <!-- Машина -->
+        <div class="car-container" id="car" onclick="driveCar()">
+            <div class="car">
+                <div class="car-top"></div>
+                <div class="window"></div>
+                <div class="window"></div>
+                <div class="car-body"></div>
+                <div class="stripe"></div>
+                <div class="door-handle"></div>
+                <div class="headlight"></div>
+                <div class="wheel wheel-left">
+                    <div class="wheel-center"></div>
+                </div>
+                <div class="wheel wheel-right">
+                    <div class="wheel-center"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Дорога -->
+        <div class="road">
+            <div class="road-line"></div>
+        </div>
+
+        <!-- Инструкция -->
+        <div class="instruction" id="instruction">🚗 Кликни на машину, чтобы поехать! ☀️</div>
+
+        <!-- Поздравление -->
+        <div class="greeting" id="greeting">
+            <h1>🎈 С Днём защиты детей! 🎈</h1>
+            <p>Пусть детство будет ярким и счастливым! 🌈</p>
+        </div>
+    </div>
+
+    <script>
+        let carDriven = false;
+        let celebrations = 0;
+
+        function driveCar() {
+            const car = document.getElementById('car');
+            const instruction = document.getElementById('instruction');
+            
+            if (!carDriven) {
+                car.classList.add('drive');
+                instruction.textContent = '🎉 Ура! Машина поехала! 🎉';
+                instruction.style.background = '#E63946';
+                instruction.style.color = 'white';
+                carDriven = true;
+                
+                setTimeout(() => {
+                    celebrate();
+                }, 3000);
+            } else {
+                car.classList.remove('drive');
+                setTimeout(() => {
+                    car.classList.add('drive');
+                }, 100);
+            }
+        }
+
+        function celebrate() {
+            celebrations++;
+            const greeting = document.getElementById('greeting');
+            const instruction = document.getElementById('instruction');
+            
+            greeting.classList.add('show');
+            
+            // Создаём конфетти
+            for (let i = 0; i < 30; i++) {
+                createConfetti();
+            }
+            
+            setTimeout(() => {
+                greeting.classList.remove('show');
+            }, 4000);
+
+            if (celebrations === 3) {
+                instruction.textContent = '🌟 Ты делаешь мир ярче! 🌟';
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = ['#FFD93D', '#E63946', '#06D6A0', '#4A90E2', '#FF6B6B'][Math.floor(Math.random() * 5)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            document.querySelector('.card').appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 5000);
+        }
+
+        // Автоматическое поздравление при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const greeting = document.getElementById('greeting');
+                greeting.classList.add('show');
+                setTimeout(() => {
+                    greeting.classList.remove('show');
+                }, 3000);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
